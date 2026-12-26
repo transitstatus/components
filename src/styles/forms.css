@@ -1,0 +1,71 @@
+/* inputs and selects are the same box as .ts-button */
+.ts-input {
+  min-width: 72px;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ts-color-text);
+  border-radius: var(--ts-radius);
+  color: var(--ts-color-text);
+  background: var(--ts-color-page);
+  font-size: 1.2rem;
+}
+
+.ts-input--solid {
+  border-color: var(--ts-color-border);
+  background: var(--ts-color-bar);
+}
+
+.ts-input--sm {
+  font-size: 1rem;
+}
+
+.ts-input::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.ts-input[type="number"] {
+  width: 90px;
+}
+
+select.ts-input {
+  cursor: pointer;
+}
+
+.ts-checkbox {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  color-scheme: light;
+  cursor: pointer;
+}
+
+/* only as wide as its contents, so clicking the empty space beside a checkbox doesn't toggle it */
+.ts-field {
+  display: flex;
+  gap: var(--ts-pad);
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  font-size: 1.2rem;
+}
+
+.ts-field--sm {
+  font-size: 1rem;
+}
+
+.ts-field > .ts-input {
+  flex: none;
+}
+
+.ts-field--stacked {
+  flex-direction: column;
+  gap: 2px;
+  align-items: stretch;
+  width: auto;
+}
+
+.ts-field--stacked > .ts-input {
+  width: auto;
+}

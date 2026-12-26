@@ -1,0 +1,82 @@
+.ts-list-row {
+  display: flex;
+  gap: var(--ts-pad);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--ts-pad);
+  border: 0;
+  border-radius: 0;
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-align: start;
+}
+
+.ts-list-row,
+.ts-list-row:any-link {
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  text-decoration: none;
+}
+
+a.ts-list-row,
+button.ts-list-row {
+  cursor: pointer;
+}
+
+.ts-list-row--dimmed {
+  opacity: 0.7;
+}
+
+.ts-list-row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.ts-list-row__overline,
+.ts-list-row__title,
+.ts-list-row__value,
+.ts-list-row__note {
+  display: block;
+}
+
+.ts-list-row__title,
+.ts-list-row__value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.ts-list-row__end {
+  flex: none;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.ts-list-row__note {
+  font-size: 0.8em;
+}
+
+.ts-list-row--struck .ts-list-row__title,
+.ts-list-row--struck .ts-list-row__value {
+  text-decoration: line-through var(--ts-color-strike) solid 4px;
+}
+
+.ts-list-row--struck .ts-list-row__note {
+  text-decoration: line-through var(--ts-color-strike) solid 3px;
+}
+
+.ts-badge {
+  display: inline-block;
+  padding: 2px 4px;
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  background: var(--ts-bar-bg, var(--ts-color-panel));
+  font-size: 1rem;
+}
+
+.ts-list-message {
+  padding: 4px var(--ts-pad);
+  color: var(--ts-color-text);
+  background: var(--ts-color-bar);
+  font-size: 1rem;
+  font-weight: 400;
+}

@@ -1,0 +1,21 @@
+.ts-collapsible__title {
+  padding: 6px;
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ts-collapsible--sm > .ts-collapsible__title {
+  padding: 4px 6px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.ts-collapsible__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-gap);
+  margin-top: var(--ts-gap);
+}

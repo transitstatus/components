@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- The demo page with no React and no JavaScript. Copy the markup from here for Svelte, plain HTML and so on. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>transitstatus-components, plain HTML</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../src/styles/index.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ts-page">
+      <main class="ts-page__main">
+        <header class="ts-page-header">
+          <h1 class="ts-page-header__title">Transitstatus Components</h1>
+          <div class="ts-page-header__details">
+            <p class="ts-text">The same page <a class="ts-link" href="/">with React</a></p>
+          </div>
+        </header>
+
+        <div class="ts-stack ts-stack--narrow" style="gap: 8px">
+          <div class="ts-stack" id="text">
+            <h2 class="ts-section-header">Text</h2>
+            <div class="ts-panel">
+              <h3 class="ts-heading ts-heading--3">Heading</h3>
+              <p class="ts-text">
+                Text with a <a class="ts-link" href="#text">link</a> and <code class="ts-code">code</code>
+              </p>
+              <p class="ts-text ts-text--lg">Large text</p>
+              <p class="ts-text ts-text--sm">Small text</p>
+              <p class="ts-text ts-text--struck">Struck text</p>
+            </div>
+          </div>
+
+          <div class="ts-stack" id="buttons">
+            <h2 class="ts-section-header">Buttons</h2>
+            <div class="ts-row">
+              <button class="ts-button" type="button">Outline</button>
+              <button class="ts-button ts-button--solid" type="button">Solid</button>
+              <button class="ts-button" type="button" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">Colored</button>
+              <button class="ts-button" type="button" disabled>Disabled</button>
+              <button class="ts-button ts-button--sm" type="button">Small</button>
+              <button class="ts-button ts-button--solid ts-button--sm" type="button">Small solid</button>
+            </div>
+            <button class="ts-button ts-button--full" type="button">Full width</button>
+            <a class="ts-bar-button" href="#buttons" style="--ts-bar-bg: #29c233; --ts-bar-fg: #000">
+              Bar that is a link
+            </a>
+            <a class="ts-bar-button" href="#buttons" style="--ts-bar-bg: #ffe600; --ts-bar-fg: #000">Another one</a>
+            <button class="ts-bar-button" type="button">Bar that is a button</button>
+            <button class="ts-bar-button" type="button" disabled>Disabled bar</button>
+          </div>
+
+          <div class="ts-stack" id="headers">
+            <h2 class="ts-section-header" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">Headers</h2>
+            <div class="ts-bar-header" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+              <div class="ts-bar-header__top">
+                <h2 class="ts-bar-header__title">Bar header</h2>
+                <button
+                  class="ts-icon-button"
+                  type="button"
+                  aria-label="Favorite"
+                  aria-pressed="false"
+                  title="Favorite"
+                >
+                  ♡
+                </button>
+              </div>
+            </div>
+            <div class="ts-bar-header" style="--ts-bar-bg: #333">
+              <div class="ts-bar-header__top">
+                <h2 class="ts-bar-header__title">With details</h2>
+              </div>
+              <p class="ts-text">As of 11:43 AM</p>
+            </div>
+            <h3 class="ts-section-header ts-section-header--sm">Small section header</h3>
+          </div>
+
+          <div class="ts-stack" id="layouts">
+            <h2 class="ts-section-header">Layouts</h2>
+            <div class="ts-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+              <div class="ts-panel">Grid</div>
+              <div class="ts-panel">of</div>
+              <div class="ts-panel">panels</div>
+            </div>
+            <div class="ts-row" style="justify-content: space-between">
+              <p class="ts-text">Row, start</p>
+              <p class="ts-text">Row, end</p>
+            </div>
+          </div>
+
+          <div class="ts-stack" id="rows">
+            <h2 class="ts-section-header">List rows</h2>
+            <a class="ts-list-row" href="#rows" style="--ts-bar-bg: #29c233; --ts-bar-fg: #000">
+              <span class="ts-list-row__main">
+                <span class="ts-list-row__overline">BNSF Train #2016 to</span>
+                <span class="ts-list-row__title">Chicago Union Station</span>
+              </span>
+              <span class="ts-list-row__end">
+                <span class="ts-list-row__value">21m</span>
+                <span class="ts-list-row__note">12:05 PM</span>
+              </span>
+            </a>
+            <a
+              class="ts-list-row ts-list-row--dimmed"
+              href="#rows"
+              style="--ts-bar-bg: #29c233; --ts-bar-fg: #000"
+            >
+              <span class="ts-list-row__main">
+                <span class="ts-list-row__overline">Dimmed</span>
+                <span class="ts-list-row__title">Chicago Union Station</span>
+              </span>
+              <span class="ts-list-row__end">
+                <span class="ts-list-row__value">1h 21m</span>
+                <span class="ts-list-row__note">01:05 PM</span>
+              </span>
+            </a>
+            <a
+              class="ts-list-row ts-list-row--struck"
+              href="#rows"
+              style="--ts-bar-bg: #005195; --ts-bar-fg: #fff"
+            >
+              <span class="ts-list-row__main">
+                <span class="ts-list-row__overline">Struck</span>
+                <span class="ts-list-row__title">Chicago Union Station</span>
+              </span>
+              <span class="ts-list-row__end">
+                <span class="ts-list-row__value">2h 21m</span>
+                <span class="ts-list-row__note">02:05 PM</span>
+              </span>
+            </a>
+            <div class="ts-list-row">
+              <span class="ts-list-row__main">
+                <span class="ts-list-row__title">With badges</span>
+                <span class="ts-row">
+                  <span class="ts-badge">Cab car</span>
+                  <span class="ts-badge">8541</span>
+                  <span class="ts-badge" style="--ts-bar-bg: #ffe600; --ts-bar-fg: #000">Colored</span>
+                </span>
+              </span>
+              <span class="ts-list-row__end">
+                <span class="ts-list-row__value">No ETA</span>
+              </span>
+            </div>
+            <p class="ts-list-message">Nothing here yet.</p>
+          </div>
+
+          <div class="ts-stack" id="forms">
+            <h2 class="ts-section-header">Forms</h2>
+            <label class="ts-field">
+              <span>Checkbox</span>
+              <input class="ts-checkbox" type="checkbox" checked />
+            </label>
+            <label class="ts-field">
+              <span>Select</span>
+              <select class="ts-input">
+                <option>Oneko</option>
+                <option>Boris</option>
+              </select>
+            </label>
+            <label class="ts-field">
+              <span>A number input with a label long enough to wrap</span>
+              <input class="ts-input" type="number" min="1" value="12" />
+            </label>
+            <label class="ts-field ts-field--stacked ts-field--sm">
+              <span>Stacked, small and solid</span>
+              <input class="ts-input ts-input--solid ts-input--sm" placeholder="Placeholder" />
+            </label>
+            <div class="ts-row" style="align-items: stretch">
+              <input
+                class="ts-input ts-input--solid ts-input--sm"
+                placeholder="Train number"
+                aria-label="Train number"
+              />
+              <button class="ts-bar-button" type="button">Track Train</button>
+            </div>
+          </div>
+
+          <div class="ts-stack" id="collapsibles">
+            <h2 class="ts-section-header">Collapsible sections</h2>
+            <details class="ts-collapsible">
+              <summary class="ts-collapsible__title">Closed</summary>
+              <div class="ts-collapsible__content">
+                <p class="ts-list-message">Hidden until opened.</p>
+              </div>
+            </details>
+            <details class="ts-collapsible" open>
+              <summary class="ts-collapsible__title" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">Alerts</summary>
+              <div class="ts-collapsible__content">
+                <details class="ts-collapsible ts-collapsible--sm" open>
+                  <summary class="ts-collapsible__title">A smaller one inside</summary>
+                  <div class="ts-collapsible__content">
+                    <div class="ts-panel">It keeps its own color.</div>
+                  </div>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

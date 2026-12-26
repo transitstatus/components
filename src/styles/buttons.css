@@ -1,0 +1,81 @@
+.ts-button {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ts-color-text);
+  border-radius: var(--ts-radius);
+  background: var(--ts-bar-bg, var(--ts-color-page));
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ts-button,
+.ts-button:any-link {
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  text-decoration: none;
+}
+
+.ts-button:hover {
+  border-color: var(--ts-color-text);
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+}
+
+.ts-button--solid {
+  border-color: var(--ts-color-border);
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+}
+
+.ts-button--solid:hover {
+  border-color: var(--ts-color-border);
+  background: var(--ts-bar-bg, var(--ts-color-border));
+}
+
+.ts-button--sm {
+  font-size: 1rem;
+}
+
+.ts-button--full {
+  width: 100%;
+}
+
+.ts-bar-button {
+  display: block;
+  width: 100%;
+  padding: var(--ts-pad);
+  border: 0;
+  border-radius: 0;
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ts-bar-button,
+.ts-bar-button:any-link {
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  text-decoration: underline;
+}
+
+/* next to an input, the bar is only as wide as its text */
+.ts-row > .ts-bar-button {
+  width: auto;
+}
+
+.ts-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  font-size: 1.3rem;
+  font-weight: 400;
+  cursor: pointer;
+}

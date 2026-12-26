@@ -1,0 +1,48 @@
+.ts-page-header {
+  margin-bottom: var(--ts-gap);
+}
+
+.ts-page-header__title {
+  color: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.ts-page-header__details {
+  margin: -2px 0 0 2px;
+}
+
+.ts-section-header,
+.ts-bar-header {
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+}
+
+.ts-section-header {
+  padding: 4px var(--ts-pad);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.ts-section-header--sm {
+  padding: 6px var(--ts-pad);
+  font-size: 1.17rem;
+}
+
+.ts-bar-header {
+  padding: var(--ts-pad);
+}
+
+.ts-bar-header__top {
+  display: flex;
+  gap: var(--ts-pad);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.ts-bar-header__title {
+  min-width: 0;
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+}

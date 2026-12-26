@@ -1,0 +1,64 @@
+/* Set on every component, so it looks the same whatever the host page does to its own headings, links and buttons. */
+.ts-page,
+.ts-heading,
+.ts-text,
+.ts-link,
+.ts-button,
+.ts-bar-button,
+.ts-icon-button,
+.ts-page-header,
+.ts-page-header__title,
+.ts-section-header,
+.ts-bar-header,
+.ts-bar-header__title,
+.ts-stack,
+.ts-row,
+.ts-grid,
+.ts-panel,
+.ts-list-row,
+.ts-badge,
+.ts-list-message,
+.ts-input,
+.ts-checkbox,
+.ts-field,
+.ts-collapsible,
+.ts-collapsible__title {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: var(--ts-font);
+  line-height: normal;
+}
+
+/* Bars and rows sit 4px apart, so their outline goes inside, in the bar's own text color. */
+.ts-bar-button:focus-visible,
+.ts-list-row:focus-visible,
+.ts-collapsible__title:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.ts-link:focus-visible,
+.ts-icon-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ts-button:focus-visible,
+.ts-input:focus-visible,
+.ts-checkbox:focus-visible {
+  outline: 2px solid var(--ts-color-text);
+  outline-offset: 2px;
+}
+
+.ts-button:disabled,
+.ts-bar-button:disabled,
+.ts-icon-button:disabled,
+.ts-list-row:disabled,
+.ts-input:disabled,
+.ts-checkbox:disabled,
+.ts-button[aria-disabled="true"],
+.ts-bar-button[aria-disabled="true"],
+.ts-list-row[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}

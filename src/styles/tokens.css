@@ -1,0 +1,32 @@
+/* Everything a theme would change. To override, set these on :root in a stylesheet loaded after this one. */
+:root {
+  --ts-font: "Atkinson Hyperlegible Next", sans-serif;
+
+  --ts-color-text: #fff;
+  --ts-color-backdrop: #171719;
+  --ts-color-page: #222;
+  --ts-color-panel: #333;
+  --ts-color-bar: #444;
+  --ts-color-border: #555;
+  --ts-color-code: #ff974b;
+  --ts-color-strike: red;
+
+  --ts-gap: 4px;
+  --ts-pad: 8px;
+  --ts-radius: 0px;
+
+  --ts-page-width: 800px;
+  --ts-column-width: 400px;
+}
+
+/* The colors of a single bar, button, badge and so on. They don't inherit, so a badge inside a colored row keeps its
+   own default instead of disappearing into the row. */
+@property --ts-bar-bg {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --ts-bar-fg {
+  syntax: "*";
+  inherits: false;
+}

@@ -1,0 +1,71 @@
+.ts-heading {
+  color: inherit;
+  font-weight: 700;
+}
+
+.ts-heading--1 {
+  font-size: 2rem;
+}
+
+.ts-heading--2 {
+  margin-top: 8px;
+  font-size: 1.5rem;
+}
+
+.ts-heading--3 {
+  font-size: 1.17rem;
+}
+
+.ts-heading--4 {
+  font-size: 1rem;
+}
+
+.ts-heading--5 {
+  font-size: 0.83rem;
+}
+
+.ts-heading--6 {
+  font-size: 0.67rem;
+}
+
+/* the gap already does the spacing here */
+.ts-stack > .ts-heading,
+.ts-row > .ts-heading {
+  margin-top: 0;
+}
+
+.ts-text {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.ts-text--sm {
+  font-size: 0.8em;
+}
+
+.ts-text--lg {
+  font-size: 1.2em;
+}
+
+.ts-text--struck {
+  text-decoration: line-through var(--ts-color-strike) solid 3px;
+}
+
+/* :any-link is there to beat host styles for a:visited and a:hover, here and on the other link components */
+.ts-link,
+.ts-link:any-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+.ts-code {
+  padding: 2px;
+  border-radius: var(--ts-radius);
+  color: var(--ts-color-code);
+  background: var(--ts-color-bar);
+  /* named twice because browsers shrink text on their own when the font is only "monospace" */
+  font-family: monospace, monospace;
+  font-size: 0.8125em;
+  font-weight: inherit;
+}
