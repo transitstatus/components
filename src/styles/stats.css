@@ -1,0 +1,119 @@
+.ts-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 6px var(--ts-pad) var(--ts-pad);
+  color: var(--ts-color-text);
+  background: var(--ts-color-panel);
+  font-size: 1rem;
+}
+
+.ts-stat__value {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.ts-stat__trend {
+  height: 28px;
+  margin-top: 6px;
+  overflow: visible;
+}
+
+.ts-stat__note {
+  margin-top: 4px;
+  font-size: 0.8rem;
+}
+
+/* ---- Meter */
+.ts-meter {
+  padding: 6px var(--ts-pad) 12px;
+  color: var(--ts-color-text);
+  background: var(--ts-color-panel);
+  font-size: 1rem;
+}
+
+.ts-meter__label {
+  display: flex;
+  gap: var(--ts-pad);
+  justify-content: space-between;
+  margin: 0 0 4px;
+}
+
+.ts-meter__track {
+  position: relative;
+  height: 12px;
+  background: linear-gradient(
+    to right,
+    var(--ts-color-mark) calc(var(--ts-value) * 1%),
+    color-mix(in oklab, var(--ts-color-mark) 28%, var(--ts-color-page)) 0
+  );
+}
+
+.ts-meter__goal {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--ts-at) * 1%);
+  width: 3px;
+  margin-left: -1.5px;
+  outline: 2px solid var(--ts-color-panel);
+  background: var(--ts-color-text);
+}
+
+/* ---- RankedList: ListRows with a fill */
+.ts-ranked-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.ts-ranked-list .ts-list-row {
+  padding-block: 5px;
+  color: var(--ts-color-text);
+  background: linear-gradient(to right, var(--ts-color-mark) calc(var(--ts-value) * 1%), var(--ts-color-panel) 0);
+}
+
+.ts-ranked-list .ts-list-row__title,
+.ts-ranked-list .ts-list-row__value {
+  font-size: 1.1rem;
+}
+
+.ts-ranked-list .ts-list-row__title::before {
+  display: inline-block;
+  min-width: 1.5em;
+  font-weight: 400;
+  content: counter(list-item);
+}
+
+/* ---- Table */
+.ts-table-scroll {
+  overflow: auto hidden;
+}
+
+.ts-table {
+  width: 100%;
+  border-spacing: 0 2px;
+  color: var(--ts-color-text);
+  font-size: 1rem;
+  text-align: start;
+}
+
+.ts-table th,
+.ts-table td {
+  padding: 5px var(--ts-pad);
+  background: var(--ts-color-panel);
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.ts-table thead th {
+  background: var(--ts-color-bar);
+  font-weight: 700;
+}
+
+.ts-table .ts-table__number {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}

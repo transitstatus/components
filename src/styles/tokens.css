@@ -10,6 +10,8 @@
   --ts-color-border: #555;
   --ts-color-code: #ff974b;
   --ts-color-strike: red;
+  --ts-color-mark: #aaa; /* charts without a color of their own */
+  --ts-color-scheme: dark; /* what the browser draws itself, such as an open <select> */
 
   --ts-gap: 4px;
   --ts-pad: 8px;
@@ -29,4 +31,11 @@
 @property --ts-bar-fg {
   syntax: "*";
   inherits: false;
+}
+
+/* The color of a chart's marks. It has to be a real color, so a chart with a gradient falls back to the one above. */
+@property --ts-color-mark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #aaa;
 }

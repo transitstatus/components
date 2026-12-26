@@ -65,6 +65,21 @@ button.ts-list-row {
   text-decoration: line-through var(--ts-color-strike) solid 3px;
 }
 
+/* A red line can't be seen on a red bar, so there it's white. That white is see-through on every other color, and mixing
+   something see-through into a color doesn't change it. */
+@supports (color: oklch(from red max(l, 0.6) c h)) {
+  .ts-list-row--struck {
+    --ts-is-red: clamp(0, (22 - max(h - 25, 25 - h)) * 100, 1) * clamp(0, (c - 0.12) * 100, 1);
+    --ts-white-on-red: oklch(from var(--ts-bar-bg, var(--ts-color-bar)) 1 0 0 / calc(var(--ts-is-red)));
+    --ts-strike: oklab(from color-mix(in oklab, var(--ts-color-strike) 1%, var(--ts-white-on-red)) l a b / 1);
+  }
+
+  /* not in the shorthand above, because a gradient isn't a color and would remove the line. This way it's in the text color. */
+  .ts-list-row--struck :is(.ts-list-row__title, .ts-list-row__value, .ts-list-row__note) {
+    text-decoration-color: var(--ts-strike);
+  }
+}
+
 .ts-badge {
   display: inline-block;
   padding: 2px 4px;

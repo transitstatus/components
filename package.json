@@ -1,6 +1,6 @@
 {
   "name": "transitstatus-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Transitstat.us look as React components and plain CSS classes.",
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -14,6 +14,10 @@
     ".": {
       "types": "./types/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./charts": {
+      "types": "./types/charts.d.ts",
+      "default": "./dist/charts.js"
     },
     "./styles.css": "./dist/styles.css"
   },

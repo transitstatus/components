@@ -1,5 +1,8 @@
 <!doctype html>
-<!-- The demo page with no React and no JavaScript. Copy the markup from here for Svelte, plain HTML and so on. -->
+<!--
+  The demo page without React. Copy the markup from here for Svelte, plain HTML and so on. Only lines, lanes and dense
+  grids need JavaScript, at the bottom of this file. The other charts just can't be used with the arrow keys without it.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -207,7 +210,1086 @@
             </details>
           </div>
         </div>
+
+        <div class="ts-stack" style="gap: 8px; margin-top: 8px">
+          <div class="ts-stack" id="trips">
+            <h2 class="ts-section-header">Trips and stations</h2>
+            <div
+              class="ts-grid"
+              style="
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+                gap: 8px;
+                align-items: start;
+              "
+            >
+              <div class="ts-stack" style="gap: 8px">
+                <ol class="ts-stop-timeline" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                  <li class="ts-stop ts-stop--passed">
+                    <div class="ts-list-row ts-list-row--dimmed">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">Addison</span></span>
+                      <span class="ts-list-row__end"><span class="ts-list-row__note">left 11:38 AM</span></span>
+                    </div>
+                  </li>
+                  <li class="ts-stop ts-stop--passed">
+                    <div class="ts-list-row ts-list-row--dimmed">
+                      <span class="ts-list-row__main">
+                        <span class="ts-list-row__title">Belmont</span>
+                        <span class="ts-row">
+                          <span class="ts-line-bullet" style="--ts-bar-bg: #62361b; --ts-bar-fg: #fff">Brown</span>
+                          <span class="ts-line-bullet" style="--ts-bar-bg: #522398; --ts-bar-fg: #fff">Purple</span>
+                        </span>
+                      </span>
+                      <span class="ts-list-row__end"><span class="ts-list-row__note">left 11:41 AM</span></span>
+                    </div>
+                  </li>
+                  <li class="ts-stop" aria-current="location">
+                    <span class="ts-stop__train"></span>
+                    <div class="ts-list-row">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">Fullerton</span></span>
+                      <span class="ts-list-row__end">
+                        <span class="ts-list-row__value">2m</span>
+                        <span class="ts-list-row__note">11:45 AM</span>
+                      </span>
+                    </div>
+                  </li>
+                  <li class="ts-stop">
+                    <div class="ts-list-row">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">North/Clybourn</span></span>
+                      <span class="ts-list-row__end">
+                        <span class="ts-list-row__value">5m</span>
+                        <span class="ts-list-row__note">11:48 AM</span>
+                      </span>
+                    </div>
+                  </li>
+                  <li class="ts-stop ts-stop--more">
+                    <a class="ts-list-row" href="#trips">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">17 more stops</span></span>
+                    </a>
+                  </li>
+                  <li class="ts-stop">
+                    <div class="ts-list-row">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">95th/Dan Ryan</span></span>
+                      <span class="ts-list-row__end">
+                        <span class="ts-list-row__value">35m</span>
+                        <span class="ts-list-row__note">12:18 PM</span>
+                      </span>
+                    </div>
+                  </li>
+                </ol>
+                <div class="ts-bar-header" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                  <div class="ts-bar-header__top"><h2 class="ts-bar-header__title">Red Line Train #823</h2></div>
+                  <p class="ts-text">Next stop Fullerton in 2m</p>
+                  <div class="ts-trip-progress" style="--ts-value: 42">
+                    <div
+                      class="ts-trip-progress__track"
+                      role="progressbar"
+                      aria-label="Howard – 95th/Dan Ryan"
+                      aria-valuenow="42"
+                    ></div>
+                    <p class="ts-trip-progress__ends">
+                      <span>
+                        <b>Howard</b>
+                        11:16 AM
+                      </span>
+                      <span>
+                        <b>95th/Dan Ryan</b>
+                        12:18 PM
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-stack" style="gap: 8px">
+                <div class="ts-stack">
+                  <div class="ts-list-row" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                    <span class="ts-list-row__main">
+                      <span class="ts-list-row__overline">Red Line to</span>
+                      <span class="ts-list-row__title">Howard</span>
+                    </span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">
+                        <span class="ts-next-trains">
+                          <span>
+                            <b>4m</b>
+                            <span class="ts-list-row__note">11:47 AM</span>
+                          </span>
+                          <span>
+                            <b>11m</b>
+                            <span class="ts-list-row__note">11:54 AM</span>
+                          </span>
+                          <span>
+                            <b>19m</b>
+                            <span class="ts-list-row__note">12:02 PM</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="ts-list-row" style="--ts-bar-bg: #522398; --ts-bar-fg: #fff">
+                    <span class="ts-list-row__main">
+                      <span class="ts-list-row__overline">Purple Line to</span>
+                      <span class="ts-list-row__title">Linden</span>
+                    </span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">
+                        <span class="ts-next-trains">
+                          <span>
+                            <b>Due</b>
+                            <span class="ts-list-row__note">11:43 AM</span>
+                          </span>
+                          <span>
+                            <b>21m</b>
+                            <span class="ts-list-row__note">12:04 PM</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="ts-list-row" style="--ts-bar-bg: #62361b; --ts-bar-fg: #fff">
+                    <span class="ts-list-row__main">
+                      <span class="ts-list-row__overline">Brown Line to</span>
+                      <span class="ts-list-row__title">Kimball</span>
+                    </span>
+                    <span class="ts-list-row__end"><span class="ts-list-row__value">No trains</span></span>
+                  </div>
+                </div>
+                <div class="ts-stack">
+                  <div class="ts-list-row" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                    <span class="ts-list-row__main">
+                      <span class="ts-list-row__overline">Red Line #823 to</span>
+                      <span class="ts-list-row__title">Howard</span>
+                    </span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">
+                        4m
+                        <svg
+                          class="ts-service-mark ts-service-mark--live"
+                          viewBox="0 0 16 16"
+                          role="img"
+                          aria-label="live"
+                        >
+                          <circle cx="3" cy="13" r="1.6" fill="currentColor"></circle>
+                          <path d="M3 7.5A5.5 5.5 0 0 1 8.5 13"></path>
+                          <path d="M3 2A11 11 0 0 1 14 13"></path>
+                        </svg>
+                      </span>
+                      <span class="ts-list-row__note">11:47 AM</span>
+                    </span>
+                  </div>
+                  <div class="ts-list-row" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                    <span class="ts-list-row__main">
+                      <span class="ts-list-row__overline">Red Line #827 to</span>
+                      <span class="ts-list-row__title">Howard</span>
+                    </span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">
+                        11m
+                        <svg
+                          class="ts-service-mark ts-service-mark--scheduled"
+                          viewBox="0 0 16 16"
+                          role="img"
+                          aria-label="scheduled"
+                        >
+                          <circle cx="8" cy="8" r="6.8"></circle>
+                          <path d="M8 4.2V8l2.6 1.8"></path>
+                        </svg>
+                      </span>
+                      <span class="ts-list-row__note">11:54 AM</span>
+                    </span>
+                  </div>
+                  <div class="ts-list-row ts-list-row--struck" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                    <span class="ts-list-row__main">
+                      <span class="ts-list-row__overline">Red Line #831 to</span>
+                      <span class="ts-list-row__title">Howard</span>
+                    </span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">
+                        19m
+                        <svg
+                          class="ts-service-mark ts-service-mark--cancelled"
+                          viewBox="0 0 16 16"
+                          role="img"
+                          aria-label="cancelled"
+                        >
+                          <circle cx="8" cy="8" r="6.8"></circle>
+                          <path d="m5.6 5.6 4.8 4.8m0-4.8-4.8 4.8"></path>
+                        </svg>
+                      </span>
+                      <span class="ts-list-row__note">12:02 PM</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="ts-list-row">
+                  <span class="ts-list-row__main">
+                    <span class="ts-list-row__title">Fulton St</span>
+                    <span class="ts-row">
+                      <span class="ts-line-bullet ts-line-bullet--round" style="--ts-bar-bg: #ee352e">2</span>
+                      <span class="ts-line-bullet ts-line-bullet--round" style="--ts-bar-bg: #00933c">4</span>
+                      <span class="ts-line-bullet ts-line-bullet--round" style="--ts-bar-bg: #0039a6">A</span>
+                      <span class="ts-line-bullet ts-line-bullet--round" style="--ts-bar-bg: #996633">J</span>
+                    </span>
+                  </span>
+                </div>
+                <div class="ts-panel">
+                  <ol class="ts-consist" style="--ts-bar-bg: #00985f">
+                    <li class="ts-mark" tabindex="0" style="--ts-x: 0; --ts-value: 22">
+                      <span aria-hidden="true">7125</span>
+                      <span class="ts-popup">
+                        <b>22% full</b>
+                        <span>7125</span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 20; --ts-value: 35">
+                      <span aria-hidden="true">7126</span>
+                      <span class="ts-popup">
+                        <b>35% full</b>
+                        <span>7126</span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 40; --ts-value: 58">
+                      <span aria-hidden="true">7403</span>
+                      <span class="ts-popup">
+                        <b>58% full</b>
+                        <span>7403</span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 60; --ts-value: 81">
+                      <span aria-hidden="true">7404</span>
+                      <span class="ts-popup">
+                        <b>81% full</b>
+                        <span>7404</span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 80; --ts-value: 94">
+                      <span aria-hidden="true">7261</span>
+                      <span class="ts-popup">
+                        <b>94% full</b>
+                        <span>7261</span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 100; --ts-value: 67">
+                      <span aria-hidden="true">7262</span>
+                      <span class="ts-popup">
+                        <b>67% full</b>
+                        <span>7262</span>
+                      </span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ts-stack" id="stats">
+            <h2 class="ts-section-header">Stats</h2>
+            <div
+              class="ts-grid"
+              style="
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+                gap: 8px;
+                align-items: start;
+              "
+            >
+              <div class="ts-stack" style="gap: 8px">
+                <div class="ts-grid" style="grid-template-columns: repeat(2, minmax(0px, 1fr))">
+                  <div class="ts-stat" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+                    <b class="ts-stat__value">41</b>
+                    <span>trips taken</span>
+                    <svg class="ts-stat__trend" viewBox="0 0 11 100" preserveAspectRatio="none" aria-hidden="true">
+                      <path
+                        class="ts-line__stroke"
+                        d="M0 66.67L1 50L2 83.33L3 33.33L4 50L5 16.67L6 0L7 33.33L8 50L9 33.33L10 50L11 50"
+                      ></path>
+                    </svg>
+                    <span class="ts-stat__note">▲ 9 more than 2025</span>
+                  </div>
+                  <div class="ts-stat" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+                    <b class="ts-stat__value">18,402</b>
+                    <span>miles traveled</span>
+                    <svg class="ts-stat__trend" viewBox="0 0 11 100" preserveAspectRatio="none" aria-hidden="true">
+                      <path
+                        class="ts-line__stroke"
+                        d="M0 70.97L1 54.84L2 90.32L3 51.61L4 61.29L5 25.81L6 0L7 38.71L8 64.52L9 45.16L10 48.39L11 54.77"
+                      ></path>
+                    </svg>
+                    <span class="ts-stat__note">▲ 2,118 more than 2025</span>
+                  </div>
+                  <div class="ts-stat">
+                    <b class="ts-stat__value">14d 6h</b>
+                    <span>on trains</span>
+                    <span class="ts-stat__note">▼ 7h less than 2025</span>
+                  </div>
+                  <div class="ts-stat">
+                    <b class="ts-stat__value">CHI</b>
+                    <span>top station</span>
+                    <span class="ts-stat__note">31 visits</span>
+                  </div>
+                </div>
+                <div class="ts-stack">
+                  <div class="ts-meter" style="--ts-bar-bg: #29c233; --ts-bar-fg: #000">
+                    <p class="ts-meter__label">
+                      <span>BNSF on time, goal 95%</span>
+                      <b>88%</b>
+                    </p>
+                    <div
+                      class="ts-meter__track"
+                      role="meter"
+                      aria-label="BNSF on time, goal 95%"
+                      aria-valuenow="88"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuetext="88%"
+                      style="--ts-value: 88"
+                    >
+                      <span class="ts-meter__goal" style="--ts-at: 95"></span>
+                    </div>
+                  </div>
+                  <div class="ts-meter" style="--ts-bar-bg: #c60c30; --ts-bar-fg: #fff">
+                    <p class="ts-meter__label">
+                      <span>Train #823</span>
+                      <b>63% full</b>
+                    </p>
+                    <div
+                      class="ts-meter__track"
+                      role="meter"
+                      aria-label="Train #823"
+                      aria-valuenow="63"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuetext="63% full"
+                      style="--ts-value: 63"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-stack" style="gap: 8px">
+                <ol class="ts-ranked-list" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+                  <li>
+                    <div class="ts-list-row" style="--ts-value: 100">
+                      <span class="ts-list-row__main">
+                        <span class="ts-list-row__title">Chicago Union Station</span>
+                      </span>
+                      <span class="ts-list-row__end"><span class="ts-list-row__value">412</span></span>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="ts-list-row" style="--ts-value: 94.17">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">New York Penn</span></span>
+                      <span class="ts-list-row__end"><span class="ts-list-row__value">388</span></span>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="ts-list-row" style="--ts-value: 73.06">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">Washington Union</span></span>
+                      <span class="ts-list-row__end"><span class="ts-list-row__value">301</span></span>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="ts-list-row" style="--ts-value: 57.28">
+                      <span class="ts-list-row__main"><span class="ts-list-row__title">Milwaukee</span></span>
+                      <span class="ts-list-row__end"><span class="ts-list-row__value">236</span></span>
+                    </div>
+                  </li>
+                </ol>
+                <div class="ts-table-scroll">
+                  <table class="ts-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Train</th>
+                        <th scope="col">Trip</th>
+                        <th scope="col" class="ts-table__number">Miles</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Dec 21</td>
+                        <td>Hiawatha #333</td>
+                        <td>CHI to MKE</td>
+                        <td class="ts-table__number">86</td>
+                      </tr>
+                      <tr>
+                        <td>Nov 29</td>
+                        <td>Lake Shore #49</td>
+                        <td>NYP to CHI</td>
+                        <td class="ts-table__number">959</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ts-stack" id="charts">
+            <h2 class="ts-section-header">Charts</h2>
+            <div
+              class="ts-grid"
+              style="
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+                gap: 8px;
+                align-items: start;
+              "
+            >
+              <div class="ts-stack" style="gap: 8px">
+                <figure class="ts-chart" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+                  <figcaption class="ts-list-row">
+                    <span class="ts-list-row__main"><span class="ts-list-row__title">Trips per month</span></span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">8,947</span>
+                      <span class="ts-list-row__note">in 2026 so far</span>
+                    </span>
+                  </figcaption>
+                  <div class="ts-chart__plot">
+                    <div class="ts-chart__scale" aria-hidden="true">
+                      <span><span>1,500</span></span>
+                      <span><span>1,000</span></span>
+                      <span><span>500</span></span>
+                      <span><span>0</span></span>
+                    </div>
+                    <ol class="ts-columns" style="--ts-max: 1500">
+                      <li class="ts-mark" tabindex="0" style="--ts-x: 0; --ts-value: 412">
+                        <span class="ts-columns__label" aria-hidden="true">Jan</span>
+                        <span class="ts-popup">
+                          <b>412</b>
+                          <span>January 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 9.09; --ts-value: 388">
+                        <span class="ts-columns__label" aria-hidden="true">Feb</span>
+                        <span class="ts-popup">
+                          <b>388</b>
+                          <span>February 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 18.18; --ts-value: 521">
+                        <span class="ts-columns__label" aria-hidden="true">Mar</span>
+                        <span class="ts-popup">
+                          <b>521</b>
+                          <span>March 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 27.27; --ts-value: 604">
+                        <span class="ts-columns__label" aria-hidden="true">Apr</span>
+                        <span class="ts-popup">
+                          <b>604</b>
+                          <span>April 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 36.36; --ts-value: 733">
+                        <span class="ts-columns__label" aria-hidden="true">May</span>
+                        <span class="ts-popup">
+                          <b>733</b>
+                          <span>May 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 45.45; --ts-value: 918">
+                        <span class="ts-columns__label" aria-hidden="true">Jun</span>
+                        <span class="ts-popup">
+                          <b>918</b>
+                          <span>June 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 54.55; --ts-value: 1104">
+                        <b class="ts-columns__peak" aria-hidden="true">1,104</b>
+                        <span class="ts-columns__label" aria-hidden="true">Jul</span>
+                        <span class="ts-popup">
+                          <b>1,104</b>
+                          <span>July 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 63.64; --ts-value: 1067">
+                        <span class="ts-columns__label" aria-hidden="true">Aug</span>
+                        <span class="ts-popup">
+                          <b>1,067</b>
+                          <span>August 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 72.73; --ts-value: 842">
+                        <span class="ts-columns__label" aria-hidden="true">Sep</span>
+                        <span class="ts-popup">
+                          <b>842</b>
+                          <span>September 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 81.82; --ts-value: 760">
+                        <span class="ts-columns__label" aria-hidden="true">Oct</span>
+                        <span class="ts-popup">
+                          <b>760</b>
+                          <span>October 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 90.91; --ts-value: 915">
+                        <span class="ts-columns__label" aria-hidden="true">Nov</span>
+                        <span class="ts-popup">
+                          <b>915</b>
+                          <span>November 2026</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark ts-columns__partial" tabindex="-1" style="--ts-x: 100; --ts-value: 683">
+                        <span class="ts-columns__label" aria-hidden="true">Dec</span>
+                        <span class="ts-popup">
+                          <b>683</b>
+                          <span>December 2026</span>
+                        </span>
+                      </li>
+                    </ol>
+                  </div>
+                </figure>
+                <figure class="ts-chart" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+                  <figcaption class="ts-list-row">
+                    <span class="ts-list-row__main"><span class="ts-list-row__title">Users per day</span></span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">10,574</span>
+                      <span class="ts-list-row__note">today</span>
+                    </span>
+                  </figcaption>
+                  <div id="users"></div>
+                </figure>
+                <figure class="ts-chart ts-chart--readout-header" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+                  <figcaption class="ts-list-row">
+                    <span class="ts-list-row__main"><span class="ts-list-row__title">Event recorder</span></span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">71 mph</span>
+                      <span class="ts-list-row__note">top speed</span>
+                    </span>
+                  </figcaption>
+                  <div id="recorder"></div>
+                </figure>
+              </div>
+              <div class="ts-stack" style="gap: 8px">
+                <figure class="ts-chart" style="--ts-bar-bg: #2166b1">
+                  <figcaption class="ts-list-row">
+                    <span class="ts-list-row__main"><span class="ts-list-row__title">Trains running</span></span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">172</span>
+                      <span class="ts-list-row__note">as of 11:43 AM</span>
+                    </span>
+                  </figcaption>
+                  <ul class="ts-bars" style="--ts-max: 52; --ts-value-width: 2ch">
+                    <li class="ts-mark" tabindex="0" style="--ts-x: 88.46; --ts-bar-bg: #c60c30; --ts-value: 46">
+                      <span class="ts-bars__label">Red</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 39"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 7"></span>
+                        <span class="ts-bars__value" aria-hidden="true">46</span>
+                        <span class="ts-popup">
+                          <b>46 trains</b>
+                          <span>On time: 39</span>
+                          <span>5+ minutes late: 7</span>
+                        </span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 100; --ts-bar-bg: #00a1de; --ts-value: 52">
+                      <span class="ts-bars__label">Blue</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 43"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 9"></span>
+                        <span class="ts-bars__value" aria-hidden="true">52</span>
+                        <span class="ts-popup">
+                          <b>52 trains</b>
+                          <span>On time: 43</span>
+                          <span>5+ minutes late: 9</span>
+                        </span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 46.15; --ts-bar-bg: #62361b; --ts-value: 24">
+                      <span class="ts-bars__label">Brown</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 22"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 2"></span>
+                        <span class="ts-bars__value" aria-hidden="true">24</span>
+                        <span class="ts-popup">
+                          <b>24 trains</b>
+                          <span>On time: 22</span>
+                          <span>5+ minutes late: 2</span>
+                        </span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 42.31; --ts-bar-bg: #009b3a; --ts-value: 22">
+                      <span class="ts-bars__label">Green</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 19"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 3"></span>
+                        <span class="ts-bars__value" aria-hidden="true">22</span>
+                        <span class="ts-popup">
+                          <b>22 trains</b>
+                          <span>On time: 19</span>
+                          <span>5+ minutes late: 3</span>
+                        </span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 32.69; --ts-bar-bg: #f9461c; --ts-value: 17">
+                      <span class="ts-bars__label">Orange</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 16"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 1"></span>
+                        <span class="ts-bars__value" aria-hidden="true">17</span>
+                        <span class="ts-popup">
+                          <b>17 trains</b>
+                          <span>On time: 16</span>
+                          <span>5+ minutes late: 1</span>
+                        </span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 17.31; --ts-bar-bg: #522398; --ts-value: 9">
+                      <span class="ts-bars__label">Purple</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 9"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 0"></span>
+                        <span class="ts-bars__value" aria-hidden="true">9</span>
+                        <span class="ts-popup">
+                          <b>9 trains</b>
+                          <span>On time: 9</span>
+                          <span>5+ minutes late: 0</span>
+                        </span>
+                      </span>
+                    </li>
+                    <li class="ts-mark" tabindex="-1" style="--ts-x: 3.85; --ts-bar-bg: #f9e300; --ts-value: 2">
+                      <span class="ts-bars__label">Yellow</span>
+                      <span class="ts-bars__track">
+                        <span class="ts-bars__bar" style="--ts-value: 2"></span>
+                        <span class="ts-bars__bar" style="--ts-value: 0"></span>
+                        <span class="ts-bars__value" aria-hidden="true">2</span>
+                        <span class="ts-popup">
+                          <b>2 trains</b>
+                          <span>On time: 2</span>
+                          <span>5+ minutes late: 0</span>
+                        </span>
+                      </span>
+                    </li>
+                  </ul>
+                  <p class="ts-chart__legend">
+                    <span>On time</span>
+                    <span>5+ minutes late</span>
+                  </p>
+                </figure>
+                <figure class="ts-chart" style="--ts-bar-bg: #00a1de">
+                  <figcaption class="ts-list-row">
+                    <span class="ts-list-row__main"><span class="ts-list-row__title">Trains per hour</span></span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">17</span>
+                      <span class="ts-list-row__note">at the busiest</span>
+                    </span>
+                  </figcaption>
+                  <table class="ts-heatmap" style="--ts-max: 17; --ts-label-width: 8ch">
+                    <colgroup><col /></colgroup>
+                    <thead>
+                      <tr>
+                        <td colspan="1"></td>
+                        <th scope="colgroup" colspan="2">12 AM</th>
+                        <th scope="colgroup" colspan="2">6 AM</th>
+                        <th scope="colgroup" colspan="2">12 PM</th>
+                        <th scope="colgroup" colspan="2">6 PM</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Mon–Fri</th>
+                        <td class="ts-mark" tabindex="0" style="--ts-x: 0; --ts-value: 4">
+                          <span class="ts-popup">
+                            <b>4 trains</b>
+                            <span>Mon–Fri, 12 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 14.29; --ts-value: 6">
+                          <span class="ts-popup">
+                            <b>6 trains</b>
+                            <span>Mon–Fri, 3 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 28.57; --ts-value: 17">
+                          <span class="ts-popup">
+                            <b>17 trains</b>
+                            <span>Mon–Fri, 6 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 42.86; --ts-value: 11">
+                          <span class="ts-popup">
+                            <b>11 trains</b>
+                            <span>Mon–Fri, 9 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 57.14; --ts-value: 10">
+                          <span class="ts-popup">
+                            <b>10 trains</b>
+                            <span>Mon–Fri, 12 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 71.43; --ts-value: 17">
+                          <span class="ts-popup">
+                            <b>17 trains</b>
+                            <span>Mon–Fri, 3 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 85.71; --ts-value: 16">
+                          <span class="ts-popup">
+                            <b>16 trains</b>
+                            <span>Mon–Fri, 6 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 100; --ts-value: 9">
+                          <span class="ts-popup">
+                            <b>9 trains</b>
+                            <span>Mon–Fri, 9 PM</span>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Sat</th>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 0; --ts-value: 5">
+                          <span class="ts-popup">
+                            <b>5 trains</b>
+                            <span>Sat, 12 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 14.29; --ts-value: 4">
+                          <span class="ts-popup">
+                            <b>4 trains</b>
+                            <span>Sat, 3 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 28.57; --ts-value: 6">
+                          <span class="ts-popup">
+                            <b>6 trains</b>
+                            <span>Sat, 6 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 42.86; --ts-value: 9">
+                          <span class="ts-popup">
+                            <b>9 trains</b>
+                            <span>Sat, 9 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 57.14; --ts-value: 11">
+                          <span class="ts-popup">
+                            <b>11 trains</b>
+                            <span>Sat, 12 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 71.43; --ts-value: 11">
+                          <span class="ts-popup">
+                            <b>11 trains</b>
+                            <span>Sat, 3 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 85.71; --ts-value: 10">
+                          <span class="ts-popup">
+                            <b>10 trains</b>
+                            <span>Sat, 6 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 100; --ts-value: 8">
+                          <span class="ts-popup">
+                            <b>8 trains</b>
+                            <span>Sat, 9 PM</span>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Sun</th>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 0; --ts-value: 5">
+                          <span class="ts-popup">
+                            <b>5 trains</b>
+                            <span>Sun, 12 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 14.29; --ts-value: 4">
+                          <span class="ts-popup">
+                            <b>4 trains</b>
+                            <span>Sun, 3 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 28.57; --ts-value: 5">
+                          <span class="ts-popup">
+                            <b>5 trains</b>
+                            <span>Sun, 6 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 42.86; --ts-value: 8">
+                          <span class="ts-popup">
+                            <b>8 trains</b>
+                            <span>Sun, 9 AM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 57.14; --ts-value: 10">
+                          <span class="ts-popup">
+                            <b>10 trains</b>
+                            <span>Sun, 12 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 71.43; --ts-value: 10">
+                          <span class="ts-popup">
+                            <b>10 trains</b>
+                            <span>Sun, 3 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 85.71; --ts-value: 9">
+                          <span class="ts-popup">
+                            <b>9 trains</b>
+                            <span>Sun, 6 PM</span>
+                          </span>
+                        </td>
+                        <td class="ts-mark" tabindex="-1" style="--ts-x: 100; --ts-value: 7">
+                          <span class="ts-popup">
+                            <b>7 trains</b>
+                            <span>Sun, 9 PM</span>
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="ts-chart__ramp">
+                    <span>Fewer</span>
+                    <i></i>
+                    <span>More</span>
+                  </p>
+                </figure>
+                <figure class="ts-chart" style="--ts-bar-bg: #00a1de">
+                  <figcaption class="ts-list-row">
+                    <span class="ts-list-row__main"><span class="ts-list-row__title">Waits at Logan Square</span></span>
+                    <span class="ts-list-row__end">
+                      <span class="ts-list-row__value">17 min</span>
+                      <span class="ts-list-row__note">longest today</span>
+                    </span>
+                  </figcaption>
+                  <div class="ts-waits">
+                    <p class="ts-waits__label">To O'Hare</p>
+                    <ol class="ts-waits__strip" style="padding-left: 0%; padding-right: 0%">
+                      <li class="ts-mark" tabindex="0" style="--ts-x: 0; --ts-value: 8.451">
+                        <span class="ts-popup">
+                          <b>6 min</b>
+                          <span>10:32 AM – 10:38 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 9.38; --ts-value: 9.859">
+                        <span class="ts-popup">
+                          <b>7 min</b>
+                          <span>10:38 AM – 10:45 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark ts-waits__long" tabindex="-1" style="--ts-x: 22.81; --ts-value: 19.718">
+                        <span aria-hidden="true">14</span>
+                        <span class="ts-popup">
+                          <b>14 min</b>
+                          <span>10:45 AM – 10:59 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 39.13; --ts-value: 2.817">
+                        <span class="ts-popup">
+                          <b>2 min</b>
+                          <span>10:59 AM – 11:01 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 46.03; --ts-value: 11.268">
+                        <span class="ts-popup">
+                          <b>8 min</b>
+                          <span>11:01 AM – 11:09 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark ts-waits__long" tabindex="-1" style="--ts-x: 68.52; --ts-value: 23.944">
+                        <span aria-hidden="true">17</span>
+                        <span class="ts-popup">
+                          <b>17 min</b>
+                          <span>11:09 AM – 11:26 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 77.14; --ts-value: 1.408">
+                        <span class="ts-popup">
+                          <b>1 min</b>
+                          <span>11:26 AM – 11:27 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 88.71; --ts-value: 12.676">
+                        <span class="ts-popup">
+                          <b>9 min</b>
+                          <span>11:27 AM – 11:36 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 100; --ts-value: 9.859">
+                        <span class="ts-popup">
+                          <b>7 min</b>
+                          <span>11:36 AM – 11:43 AM</span>
+                        </span>
+                      </li>
+                    </ol>
+                    <p class="ts-waits__label">To Forest Park</p>
+                    <ol class="ts-waits__strip" style="padding-left: 0%; padding-right: 2.817%">
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 0; --ts-value: 11.268">
+                        <span class="ts-popup">
+                          <b>8 min</b>
+                          <span>10:32 AM – 10:40 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 12.5; --ts-value: 9.859">
+                        <span class="ts-popup">
+                          <b>7 min</b>
+                          <span>10:40 AM – 10:47 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark ts-waits__long" tabindex="-1" style="--ts-x: 25.42; --ts-value: 16.901">
+                        <span aria-hidden="true">12</span>
+                        <span class="ts-popup">
+                          <b>12 min</b>
+                          <span>10:47 AM – 10:59 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 40.3; --ts-value: 5.634">
+                        <span class="ts-popup">
+                          <b>4 min</b>
+                          <span>10:59 AM – 11:03 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 50; --ts-value: 12.676">
+                        <span class="ts-popup">
+                          <b>9 min</b>
+                          <span>11:03 AM – 11:12 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 63.49; --ts-value: 11.268">
+                        <span class="ts-popup">
+                          <b>8 min</b>
+                          <span>11:12 AM – 11:20 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 75; --ts-value: 9.859">
+                        <span class="ts-popup">
+                          <b>7 min</b>
+                          <span>11:20 AM – 11:27 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 84.62; --ts-value: 8.451">
+                        <span class="ts-popup">
+                          <b>6 min</b>
+                          <span>11:27 AM – 11:33 AM</span>
+                        </span>
+                      </li>
+                      <li class="ts-mark" tabindex="-1" style="--ts-x: 96.83; --ts-value: 11.268">
+                        <span class="ts-popup">
+                          <b>8 min</b>
+                          <span>11:33 AM – 11:41 AM</span>
+                        </span>
+                      </li>
+                    </ol>
+                    <div class="ts-chart__axis" aria-hidden="true">
+                      <span style="--ts-at: 0">10:32 AM</span>
+                      <span style="--ts-at: 25">10:49 AM</span>
+                      <span style="--ts-at: 50">11:07 AM</span>
+                      <span style="--ts-at: 75">11:25 AM</span>
+                      <span style="--ts-at: 100">11:43 AM</span>
+                    </div>
+                  </div>
+                </figure>
+              </div>
+            </div>
+            <figure class="ts-chart" style="--ts-bar-bg: #005195; --ts-bar-fg: #fff">
+              <figcaption class="ts-list-row">
+                <span class="ts-list-row__main"><span class="ts-list-row__title">Days on a train</span></span>
+                <span class="ts-list-row__end">
+                  <span class="ts-list-row__value">49</span>
+                  <span class="ts-list-row__note">in 2026</span>
+                </span>
+              </figcaption>
+              <ol class="ts-calendar" id="calendar" style="--ts-max: 13; --ts-weeks: 53"></ol>
+            </figure>
+            <label class="ts-field">
+              <span>Lease</span>
+              <select class="ts-input" id="lease">
+                <option value="12">12 months</option>
+                <option value="9">9 months</option>
+                <option value="6">6 months</option>
+                <option value="3">3 months</option>
+              </select>
+            </label>
+            <figure class="ts-chart" style="--ts-bar-bg: #29c233; --ts-bar-fg: #000">
+              <figcaption class="ts-list-row">
+                <span class="ts-list-row__main"><span class="ts-list-row__title">Rent as a grid</span></span>
+                <span class="ts-list-row__end">
+                  <span class="ts-list-row__value" data-lowest>$3,130</span>
+                  <span class="ts-list-row__note">lowest today</span>
+                </span>
+              </figcaption>
+              <div id="rent-grid"></div>
+            </figure>
+            <figure class="ts-chart" style="--ts-bar-bg: #29c233; --ts-bar-fg: #000">
+              <figcaption class="ts-list-row">
+                <span class="ts-list-row__main"><span class="ts-list-row__title">Rent as lines</span></span>
+                <span class="ts-list-row__end">
+                  <span class="ts-list-row__value" data-lowest>$3,130</span>
+                  <span class="ts-list-row__note">lowest today</span>
+                </span>
+              </figcaption>
+              <div id="rent-lines"></div>
+            </figure>
+          </div>
+        </div>
       </main>
     </div>
+
+    <script type="module">
+      import { arrowKeys, gridChart, laneChart, lineChart } from "../src/charts.js"; // transitstatus-components/charts
+      import { change, dollars, hoursOnTrains, recorder, rent, users } from "./data.js";
+
+      const $ = (id) => document.getElementById(id);
+
+      document.addEventListener("keydown", arrowKeys);
+      lineChart($("users"), { data: users });
+      laneChart($("recorder"), recorder);
+
+      // one square for every day is a bit much to write out above
+      const start = Date.UTC(2026, 0, 1);
+      const offset = new Date(start).getUTCDay();
+      const week = (days) => `--ts-half: ${Math.floor(days / 7 / 27)}; --ts-week: ${Math.floor(days / 7) % 27}`;
+      const write = (time, options) => new Date(time).toLocaleDateString("en-US", { timeZone: "UTC", ...options });
+      const months = Array.from({ length: 12 }, (_, i) => Date.UTC(2026, i, 1)).map((time) => {
+        const sunday = Math.ceil(((time - start) / 86400000 + offset) / 7) * 7;
+        return `<li class="ts-calendar__month" aria-hidden="true" style="${week(sunday)}">${write(time, { month: "short" })}</li>`;
+      });
+      const weekdays = ["", " ts-calendar__day--second"].flatMap((second, half) =>
+        ["Mon", "Wed", "Fri"].map(
+          (name, i) =>
+            `<li class="ts-calendar__day${second}" aria-hidden="true" style="--ts-half: ${half}; --ts-day: ${i * 2 + 1}">${name}</li>`
+        )
+      );
+      const days = Array.from({ length: 365 }, (_, i) => {
+        const time = start + i * 86400000;
+        const day = (i + offset) % 7;
+        const hours = hoursOnTrains[new Date(time).toISOString().slice(0, 10)] ?? 0;
+        return `<li class="ts-mark" tabindex="${i ? -1 : 0}" style="${week(i + offset)}; --ts-day: ${day}; --ts-value: ${hours}">
+          <span class="ts-popup${day < 3 ? " ts-popup--below" : ""}">
+            <b>${hours ? `${hours} hours` : "No trips"}</b>
+            <span>${write(time, { weekday: "short", month: "short", day: "numeric" })}</span>
+          </span>
+        </li>`;
+      });
+      $("calendar").innerHTML = [...months, ...weekdays, ...days].join("");
+
+      const options = (lease) => {
+        const { columns, rows, latest, past, lowest } = rent(lease);
+        for (const value of document.querySelectorAll("[data-lowest]")) value.textContent = dollars(lowest);
+        return {
+          grid: {
+            columns,
+            rows,
+            invert: true,
+            history: change,
+            scale: ["Pricier", "Cheaper"],
+            hint: "Across: move-in date\nDown: day checked",
+            corner: true,
+            format: dollars,
+            empty: "No price"
+          },
+          lines: { data: latest, past, fit: true, join: true, peak: false, format: dollars, empty: "No price" }
+        };
+      };
+      const first = options($("lease").value);
+      const grid = gridChart($("rent-grid"), first.grid);
+      const lines = lineChart($("rent-lines"), first.lines);
+      $("lease").addEventListener("change", (event) => {
+        const next = options(event.target.value);
+        grid.update(next.grid);
+        lines.update(next.lines);
+      });
+    </script>
   </body>
 </html>

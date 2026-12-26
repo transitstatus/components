@@ -1,0 +1,274 @@
+.ts-line-bullet {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 0.35em;
+  color: var(--ts-bar-fg, var(--ts-color-text));
+  background: var(--ts-bar-bg, var(--ts-color-border));
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* a circle for one letter, and a pill for more */
+.ts-line-bullet--round {
+  padding: 0 0.25em;
+  border-radius: 1em;
+}
+
+/* ---- StopTimeline: a line drawn beside ordinary ListRows */
+.ts-stop-timeline {
+  --ts-line-passed: color-mix(in oklab, var(--ts-color-mark) 40%, var(--ts-color-page));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ts-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.ts-stop {
+  --ts-line-above: var(--ts-color-mark);
+  --ts-line-below: var(--ts-color-mark);
+
+  position: relative;
+  padding-left: 30px;
+}
+
+.ts-stop--passed {
+  --ts-line-above: var(--ts-line-passed);
+  --ts-line-below: var(--ts-line-passed);
+}
+
+.ts-stop--here {
+  --ts-line-above: var(--ts-line-passed);
+}
+
+.ts-stop:first-child {
+  --ts-line-above: transparent;
+}
+
+.ts-stop:last-child {
+  --ts-line-below: transparent;
+}
+
+/* the line covers the row and the gap above it, so rows can have any height */
+.ts-stop::before {
+  position: absolute;
+  top: calc(var(--ts-gap) * -1);
+  bottom: 0;
+  left: 7px;
+  width: 8px;
+  background: linear-gradient(var(--ts-line-above) 50%, var(--ts-line-below) 50%);
+  content: "";
+}
+
+.ts-stop::after {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--ts-color-mark);
+  border-radius: 50%;
+  background: var(--ts-color-text);
+  content: "";
+  translate: 0 -50%;
+}
+
+.ts-stop--passed::after {
+  border-color: var(--ts-line-passed);
+  background: var(--ts-color-page);
+}
+
+.ts-stop--more::before {
+  background: linear-gradient(transparent 2px, var(--ts-line-above) 2px 7px, transparent 7px) center / 100% 9px;
+}
+
+.ts-stop--more::after {
+  display: none;
+}
+
+/* between the last stop and this one, or on this one */
+.ts-stop__train {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ts-gap) / -2);
+  left: 0;
+  width: 22px;
+  height: 26px;
+  background: var(--ts-color-text);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  translate: 0 -50%;
+}
+
+.ts-stop:first-child > .ts-stop__train,
+.ts-stop--here > .ts-stop__train {
+  top: 50%;
+}
+
+.ts-stop > .ts-list-row {
+  min-height: 54px;
+  padding-block: 4px;
+}
+
+.ts-stop > .ts-list-row .ts-list-row__title,
+.ts-stop > .ts-list-row .ts-list-row__value {
+  font-size: 1.2rem;
+}
+
+.ts-stop--more > .ts-list-row {
+  min-height: 0;
+  background: var(--ts-bar-bg, var(--ts-color-panel));
+}
+
+.ts-stop--more > .ts-list-row .ts-list-row__title {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ---- TripProgress */
+.ts-trip-progress__track {
+  position: relative;
+  height: 8px;
+  margin: 14px 9px 10px;
+  background: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.ts-trip-progress__track::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--ts-value) * 1%);
+  background: currentColor;
+  content: "";
+}
+
+.ts-trip-progress__track::after {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--ts-value) * 1%);
+  width: 24px;
+  height: 20px;
+  background: currentColor;
+  clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%);
+  content: "";
+  translate: -50% -50%;
+}
+
+.ts-trip-progress__ends {
+  display: flex;
+  gap: var(--ts-pad);
+  justify-content: space-between;
+  margin: 0;
+}
+
+.ts-trip-progress__ends > span:last-child {
+  text-align: end;
+}
+
+.ts-trip-progress__ends b {
+  display: block;
+}
+
+/* ---- NextTrains */
+.ts-next-trains {
+  display: flex;
+  gap: 12px;
+  font-size: 1.2rem;
+}
+
+/* the first one is the one most people came for */
+.ts-next-trains > :first-child b {
+  font-size: 1.4rem;
+}
+
+.ts-next-trains > :not(:first-child) b,
+.ts-next-trains .ts-list-row__note {
+  font-weight: 400;
+}
+
+.ts-next-trains > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* ---- ServiceMark */
+.ts-service-mark {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ts-service-mark--live {
+  vertical-align: 0.35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ts-service-mark--live > path {
+    animation: ts-live 1.8s ease-in-out infinite;
+  }
+
+  .ts-service-mark--live > path + path {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes ts-live {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---- Consist */
+.ts-consist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(2.1rem, 1fr));
+  row-gap: 6px;
+  width: 100%;
+  padding: 0;
+  color: var(--ts-color-text);
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.ts-consist > li {
+  --ts-car: var(--ts-color-mark);
+  --ts-empty: var(--ts-color-border);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5px;
+}
+
+.ts-consist > li::before {
+  width: 100%;
+  height: 44px;
+  border-bottom: 3px solid var(--ts-color-page);
+  background: linear-gradient(to top, var(--ts-car) calc(var(--ts-value) * 1%), var(--ts-empty) 0);
+  content: "";
+}
+
+/* the front of the train */
+.ts-consist > li:first-child::before {
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%, 0 52%);
+}
+
+.ts-consist > li:is(:hover, :focus-visible) {
+  --ts-car: color-mix(in oklab, var(--ts-color-mark), var(--ts-color-text) 30%);
+  --ts-empty: color-mix(in oklab, var(--ts-color-border), var(--ts-color-text) 30%);
+}
+
+.ts-consist > li:focus-visible {
+  outline: 2px solid var(--ts-color-text);
+}

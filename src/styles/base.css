@@ -22,7 +22,16 @@
 .ts-checkbox,
 .ts-field,
 .ts-collapsible,
-.ts-collapsible__title {
+.ts-collapsible__title,
+.ts-line-bullet,
+.ts-stop-timeline,
+.ts-trip-progress,
+.ts-consist,
+.ts-stat,
+.ts-meter,
+.ts-ranked-list,
+.ts-table,
+.ts-chart {
   box-sizing: border-box;
   margin: 0;
   font-family: var(--ts-font);
@@ -61,4 +70,40 @@
 .ts-list-row[aria-disabled="true"] {
   opacity: 0.5;
   pointer-events: none;
+}
+
+/* Route colors are picked to have text on them, and as thin marks on gray the dark ones disappear. So marks are never
+   darker than 60%, and a fill that has text on it is never lighter than 50%. Browsers that can't do that (iOS 17 and
+   older) show the original color. */
+.ts-chart,
+.ts-bars > li,
+.ts-stop-timeline,
+.ts-consist,
+.ts-stat,
+.ts-meter,
+.ts-ranked-list .ts-list-row {
+  --ts-color-mark: var(--ts-bar-bg);
+}
+
+.ts-ranked-list {
+  --ts-color-mark: var(--ts-bar-bg, var(--ts-color-border));
+}
+
+@supports (color: oklch(from red max(l, 0.6) c h)) {
+  .ts-chart,
+  .ts-bars > li,
+  .ts-stop-timeline,
+  .ts-consist,
+  .ts-stat,
+  .ts-meter {
+    --ts-color-mark: oklch(from var(--ts-bar-bg) max(l, 0.6) c h);
+  }
+
+  .ts-ranked-list .ts-list-row {
+    --ts-color-mark: oklch(from var(--ts-bar-bg) min(l, 0.5) c h);
+  }
+
+  .ts-ranked-list {
+    --ts-color-mark: oklch(from var(--ts-bar-bg, var(--ts-color-border)) min(l, 0.5) c h);
+  }
 }
