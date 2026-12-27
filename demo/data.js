@@ -196,3 +196,25 @@ export const change = ({ first, last }) => {
   if (!difference) return `same as on ${first.row.label}`;
   return `${difference < 0 ? "down" : "up"} ${dollars(Math.abs(difference))} since ${first.row.label}`;
 };
+
+// ---- average delay for every hour of 60 days
+
+export const delays = {
+  columns: Array.from({ length: 60 }, (_, i) => {
+    const time = today - (59 - i) * DAY;
+    return { label: monthDay(time), name: date(time, { weekday: "short", month: "short", day: "numeric" }) };
+  }),
+  rows: Array.from({ length: 24 }, (_, hour) => {
+    const label = `${hour % 12 || 12} ${hour < 12 ? "AM" : "PM"}`;
+    const rush = Math.max(0, 5 - Math.abs(hour - 8) * 2, 7 - Math.abs(hour - 17) * 2);
+    return {
+      label,
+      tick: hour % 6 === 0,
+      values: Array.from({ length: 60 }, (_, i) => {
+        const isWeekend = [0, 6].includes(new Date(today - (59 - i) * DAY).getUTCDay());
+        const storm = i > 37 && i < 41 ? 9 : 0;
+        return Math.round((isWeekend ? 1 : rush + 1) + storm * random() + random() * 3);
+      })
+    };
+  })
+};

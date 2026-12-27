@@ -1,0 +1,139 @@
+/* Only what the demo page itself needs. The components bring their own styles. */
+/* for the scrollbars */
+:root {
+  color-scheme: dark;
+}
+
+.section,
+.doc {
+  scroll-margin-top: 8px;
+}
+
+.section {
+  margin-top: 24px;
+}
+
+.doc {
+  margin-bottom: 16px;
+}
+
+.doc__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc__link:hover {
+  text-decoration: underline;
+}
+
+/* two columns, each about as wide as the 400px one most components are made for */
+.doc__examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.example {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--ts-color-bar);
+}
+
+.example--wide {
+  grid-column: 1 / -1;
+}
+
+.example__result {
+  margin: 8px 0;
+}
+
+.example__code > summary {
+  width: fit-content;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.example__code > .snippet {
+  margin-top: 4px;
+}
+
+.snippet {
+  margin: 0;
+  padding: 8px;
+  overflow-x: auto;
+  background: var(--ts-color-backdrop);
+  font-family: monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ts-table.doc__props :is(th, td) {
+  vertical-align: top;
+  white-space: normal;
+}
+
+.ts-table.doc__props th:first-child {
+  width: 34%;
+}
+
+.doc__type {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.doc__type > i {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 4px;
+  outline: 1px solid var(--ts-color-border);
+}
+
+/* ---- contents: above everything, or beside the page if there's room */
+.contents {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contents > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--ts-color-panel);
+}
+
+.contents a {
+  padding: 3px 0;
+}
+
+.contents a:first-child {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+
+@media (min-width: 1240px) {
+  .contents {
+    position: fixed;
+    top: 0;
+    right: calc(50% + 424px);
+    bottom: 0;
+    width: 184px;
+    padding: 8px 0;
+    overflow-y: auto;
+  }
+
+  .contents > p {
+    flex-direction: column;
+  }
+
+  .contents a:first-child {
+    flex-basis: auto;
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "transitstatus-components",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The Transitstat.us look as React components and plain CSS classes.",
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -25,8 +25,11 @@
     "**/*.css"
   ],
   "scripts": {
-    "dev": "vite --host --port 3001",
-    "build": "vite build"
+    "dev": "vite --host --port 3000",
+    "build": "vite build",
+    "build:demo": "vite build --mode demo",
+    "preview": "vite preview --mode demo --host --port 3000",
+    "deploy:demo": "npm run build:demo && npx wrangler pages deploy"
   },
   "peerDependencies": {
     "react": ">=18"

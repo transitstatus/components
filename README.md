@@ -2,6 +2,16 @@
 
 All the styling is in one stylesheet. The React components are thin wrappers that put its classes on ordinary HTML elements, so projects without React can use the classes directly.
 
+## Demo Site
+
+[Link](https://components.transitstat.us)
+
+## Installation
+
+```bash
+npm i transitstatus-components
+```
+
 ## Set up the page
 
 The stylesheet only affects elements with a `ts-` class, so the page has to load the font and remove the body margin itself:
@@ -162,8 +172,9 @@ A light theme also needs `--ts-color-scheme: light`, for what the browser draws 
 
 ## Work on the library
 
-- `npm run dev` shows every component at http://localhost:3001. The same page without React is at `/demo/plain.html`.
-- `npm run build` writes `dist/`.
+- `npm run dev` shows every component with its variations and props at http://localhost:3000. A page with the markup for use without React is at `/demo/plain.html`.
+- `npm run build` writes the package to `dist/`.
+- `npm run build:demo` writes the demo website to `dist-demo/`, and `npm run preview` shows it.
 - Charts that have to be drawn are in [src/charts/plain/](src/charts/plain/), without React. Their components only pass the props on.
 
-A new component needs its `.jsx` file, its CSS and an entry in the list in [base.css](src/styles/base.css), an export in [index.js](src/index.js), its types in [index.d.ts](types/index.d.ts), and an example in both demo pages.
+A new component needs its `.jsx` file, its CSS and an entry in the list in [base.css](src/styles/base.css), an export in [index.js](src/index.js), its types in [index.d.ts](types/index.d.ts), and examples in both demo pages: a `Doc` in [demo/sections/](demo/sections/) and the markup in [plain.html](demo/plain.html). The code shown under each example is taken from the section's file.
