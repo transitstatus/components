@@ -179,7 +179,7 @@
 }
 
 /* only one at a time */
-:is(.ts-chart, .ts-consist):has(.ts-mark:hover) .ts-mark:focus-visible:not(:hover) .ts-popup {
+:is(.ts-chart, .ts-consist, .ts-swatch-strip):has(.ts-mark:hover) .ts-mark:focus-visible:not(:hover) .ts-popup {
   opacity: 0;
 }
 

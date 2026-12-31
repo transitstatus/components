@@ -117,6 +117,8 @@ Every component also accepts `className`, `style`, `ref` and any attribute of th
 | `Meter` | How much of something | `label`, `value`, `max` (default 100), `goal`, `text`, colors |
 | `RankedList` | `ListRow`s with a bar behind each | `items` with the props of a `ListRow` and a number as `value`, `max`, `format`, colors |
 | `Table` | Native table that scrolls sideways if it has to | Cells with numbers get `className="ts-table__number"` |
+| `Swatch` | A color with a caption below | `color`, `size="sm"`, children are the caption |
+| `SwatchStrip` | Several colors in one row | `colors` like `[{ color: "#c60c30", name: "Red Line", label: "Howard to 95th" }]` |
 
 - **Colors** means `color` for the background and `textColor` for the text. Text is white by default, so pass both for light backgrounds.
 - **Links and buttons:** `Button`, `BarButton`, `ListRow`, `Stop` and `NextTrains` become a link with `href`. For a router, use `<BarButton as={Link} to="/map">`. Otherwise they are a `<button>`, except the last three, which only become one when they have `onClick`.

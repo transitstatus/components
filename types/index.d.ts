@@ -176,6 +176,15 @@ export const RankedList: Fixed<
 /** Cells with numbers in them get the class `ts-table__number`. */
 export const Table: Fixed<"table">;
 
+// Colors
+
+/** The children are the caption. */
+export const Swatch: Fixed<"div", { /** Any CSS background works, including gradients. */ color?: string; size?: Size }>;
+export const SwatchStrip: Fixed<
+  "ol",
+  { colors: { color: string; /** The popup's main line. The color itself by default. */ name?: ReactNode; label?: ReactNode }[] }
+>;
+
 // Charts
 
 interface ChartProps extends Colors {

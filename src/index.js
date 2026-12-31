@@ -43,6 +43,9 @@ export { default as Meter } from "./stats/meter";
 export { default as RankedList } from "./stats/rankedList";
 export { default as Table } from "./stats/table";
 
+export { default as Swatch } from "./colors/swatch";
+export { default as SwatchStrip } from "./colors/swatchStrip";
+
 export { default as ColumnChart } from "./charts/columnChart";
 export { default as LineChart } from "./charts/lineChart";
 export { default as BarChart } from "./charts/barChart";
