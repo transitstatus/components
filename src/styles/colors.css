@@ -1,0 +1,43 @@
+.ts-swatch {
+  color: var(--ts-color-text);
+  background: var(--ts-color-panel);
+  font-size: 1rem;
+}
+
+/* the border is for colors that look like the page */
+.ts-swatch__color {
+  box-sizing: border-box;
+  height: 180px;
+  border: 1px solid var(--ts-color-border);
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+}
+
+.ts-swatch--sm > .ts-swatch__color {
+  height: 48px;
+}
+
+.ts-swatch__caption {
+  padding: var(--ts-pad);
+}
+
+/* ---- SwatchStrip: one row however many there are, so the popups of the outer ones stay inside */
+.ts-swatch-strip {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  width: 100%;
+  padding: 0;
+  color: var(--ts-color-text);
+  list-style: none;
+}
+
+.ts-swatch-strip > li {
+  box-sizing: border-box;
+  height: 44px;
+  border: 1px solid var(--ts-color-border);
+  background: var(--ts-bar-bg, var(--ts-color-bar));
+}
+
+.ts-swatch-strip > li:is(:hover, :focus-visible) {
+  outline: 2px solid var(--ts-color-text);
+}

@@ -1,6 +1,6 @@
 {
   "name": "transitstatus-components",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "The Transitstat.us look as React components and plain CSS classes.",
   "type": "module",
   "license": "AGPL-3.0-only",

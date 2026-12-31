@@ -14,7 +14,7 @@ const arrowKeys = (event) => {
   const [x, y] = center(from);
   let nearest = null;
   let shortest = Infinity;
-  for (const mark of from.closest(".ts-chart, .ts-consist").querySelectorAll(".ts-mark")) {
+  for (const mark of from.closest(".ts-chart, .ts-consist, .ts-swatch-strip").querySelectorAll(".ts-mark")) {
     const [right, down] = center(mark).map((at, i) => at - [x, y][i]);
     const ahead = right * dx + down * dy;
     const sideways = Math.abs(right * dy + down * dx);

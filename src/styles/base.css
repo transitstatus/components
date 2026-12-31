@@ -31,6 +31,8 @@
 .ts-meter,
 .ts-ranked-list,
 .ts-table,
+.ts-swatch,
+.ts-swatch-strip,
 .ts-chart {
   box-sizing: border-box;
   margin: 0;

@@ -9,6 +9,7 @@ import Basics from "./sections/basics.jsx";
 import Buttons from "./sections/buttons.jsx";
 import Charts from "./sections/charts.jsx";
 import Collapsibles from "./sections/collapsibles.jsx";
+import Colors from "./sections/colors.jsx";
 import Forms from "./sections/forms.jsx";
 import Headers from "./sections/headers.jsx";
 import Layouts from "./sections/layouts.jsx";
@@ -32,6 +33,7 @@ const sections = [
   { file: "collapsibles", title: "Collapsible sections", Docs: Collapsibles },
   { file: "trips", title: "Trips and stations", Docs: Trips },
   { file: "stats", title: "Stats", Docs: Stats },
+  { file: "colors", title: "Colors", Docs: Colors },
   {
     file: "charts",
     title: "Charts",
@@ -48,7 +50,7 @@ const Demo = () => {
   return (
     <Page>
       <PageHeader title="Transitstatus Components">
-        <Text>Version 0.1.2</Text>
+        <Text>Version 0.2.0</Text>
         <Text>
           The Transitstat.us look as React components. There is also a page{" "}
           <TextLink href="/demo/plain.html">without React</TextLink>, and the code is{" "}
